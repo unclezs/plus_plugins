@@ -105,7 +105,8 @@ class MethodChannelShare extends SharePlatform {
       //which the user needs
       //
       //More importantly it allows us to use real filenames when available
-      final tempSubfolderPath = "$tempRoot/${const Uuid().v4()}";
+      final separator = Platform.isWindows ? '\\' : '/';
+      final tempSubfolderPath = "$tempRoot$separator${const Uuid().v4()}";
       await Directory(tempSubfolderPath).create(recursive: true);
 
       // True if filename exists or the filename has a valid extension
@@ -119,7 +120,7 @@ class MethodChannelShare extends SharePlatform {
               ? file.name
               : "${const Uuid().v1().substring(10)}.$extension");
 
-      final path = "$tempSubfolderPath/$filename";
+      final path = "$tempSubfolderPath$separator$filename";
 
       //Write the file to FS
       await File(path).writeAsBytes(await file.readAsBytes());
